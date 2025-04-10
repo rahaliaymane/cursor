@@ -1,0 +1,226 @@
+.roadmap-section {
+    padding: 4rem 2rem;
+    background: var(--card-background);
+    position: relative;
+    overflow: hidden;
+}
+
+.roadmap-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+}
+
+.roadmap-title {
+    text-align: center;
+    margin-bottom: 3rem;
+    color: var(--primary-color);
+    font-size: 2.5rem;
+    position: relative;
+}
+
+.roadmap-track {
+    position: relative;
+    height: 600px;
+    background: #1a1a1a;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.roadmap-track::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.1) 50%, transparent 100%),
+        repeating-linear-gradient(90deg, transparent 0%, transparent 20px, rgba(255,255,255,0.1) 20px, rgba(255,255,255,0.1) 40px);
+    opacity: 0.3;
+}
+
+.roadmap-path {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.roadmap-level {
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    background: var(--card-background);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    border: 2px solid var(--border-color);
+    z-index: 2;
+}
+
+.roadmap-level:hover {
+    transform: scale(1.1);
+    border-color: var(--accent-color);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.roadmap-level i {
+    font-size: 2rem;
+    color: var(--accent-color);
+    margin-bottom: 0.5rem;
+}
+
+.roadmap-level h3 {
+    font-size: 1rem;
+    color: var(--primary-color);
+    margin: 0;
+    text-align: center;
+}
+
+.roadmap-level p {
+    font-size: 0.8rem;
+    color: var(--secondary-color);
+    text-align: center;
+    margin: 0.5rem 0 0;
+}
+
+.roadmap-level-details {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--card-background);
+    padding: 1rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    display: none;
+    z-index: 3;
+    width: 200px;
+}
+
+.roadmap-level:hover .roadmap-level-details {
+    display: block;
+}
+
+.roadmap-level-details ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.roadmap-level-details li {
+    font-size: 0.8rem;
+    color: var(--text-color);
+    padding: 0.3rem 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.roadmap-level-details li:last-child {
+    border-bottom: none;
+}
+
+.roadmap-level.completed {
+    background: rgba(var(--accent-color-rgb), 0.1);
+    border-color: var(--accent-color);
+}
+
+.roadmap-level.completed::after {
+    content: '✓';
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    width: 25px;
+    height: 25px;
+    background: var(--accent-color);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+}
+
+/* Track Layout */
+.roadmap-level.start {
+    top: 20%;
+    left: 10%;
+}
+
+.roadmap-level.first-corner {
+    top: 40%;
+    left: 30%;
+}
+
+.roadmap-level.back-straight {
+    top: 60%;
+    left: 50%;
+}
+
+.roadmap-level.final-corner {
+    top: 40%;
+    left: 70%;
+}
+
+.roadmap-level.finish {
+    top: 20%;
+    left: 90%;
+}
+
+/* Track Lines */
+.track-line {
+    position: absolute;
+    background: var(--accent-color);
+    height: 4px;
+    transform-origin: left center;
+    z-index: 1;
+}
+
+.track-line.start-to-first {
+    top: 20%;
+    left: 10%;
+    width: 20%;
+    transform: rotate(45deg);
+}
+
+.track-line.first-to-back {
+    top: 40%;
+    left: 30%;
+    width: 20%;
+    transform: rotate(45deg);
+}
+
+.track-line.back-to-final {
+    top: 60%;
+    left: 50%;
+    width: 20%;
+    transform: rotate(-45deg);
+}
+
+.track-line.final-to-finish {
+    top: 40%;
+    left: 70%;
+    width: 20%;
+    transform: rotate(-45deg);
+}
+
+@media (max-width: 768px) {
+    .roadmap-track {
+        height: 800px;
+    }
+
+    .roadmap-level {
+        width: 100px;
+        height: 100px;
+    }
+
+    .roadmap-level-details {
+        width: 150px;
+    }
+} 
