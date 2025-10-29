@@ -10,15 +10,6 @@
     }
 }
 
-@keyframes shimmer {
-    0% {
-        background-position: -1000px 0;
-    }
-    100% {
-        background-position: 1000px 0;
-    }
-}
-
 @keyframes pulseGlow {
     0% {
         box-shadow: 0 0 0 0 rgba(var(--accent-color-rgb), 0.4);
